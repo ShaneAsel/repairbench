@@ -10,7 +10,7 @@ test("canonical Y-axis workspace renders and accepts a human observation", async
   await page.goto("/demo/y-axis?reset=1");
   await expect(page.getByText("Y-axis diagnostic workspace")).toBeVisible();
   await expect(page.locator("canvas")).toBeVisible();
-  await expect(page.getByRole("button", { name: /WebMCP (preview|connected)/ })).toContainText("12 tools");
+  await expect(page.getByRole("button", { name: /WebMCP (preview|available)/ })).toContainText("12 tools");
 
   await page.locator("canvas").click({ position: { x: 415, y: 440 } });
   await expect(page.locator(".component-detail h3")).toContainText(/Build Plate|Bed Carriage/);
@@ -73,7 +73,31 @@ test("landing page presents the demo without horizontal overflow", async ({ page
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Find the fault/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Open Y-axis demo/ })).toBeVisible();
+  await page.getByRole("button", { name: /WebMCP.*12 tools/ }).click();
+  await expect(page.locator(".tool-name-grid code")).toHaveCount(12);
+  await page.getByRole("button", { name: "Close tool list" }).click();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBe(0);
   await page.screenshot({ path: "test-results/repairbench-landing.png", fullPage: true });
+});
+
+test("the WebMCP tool list stays within a narrow workspace", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 720 });
+  await page.goto("/demo/y-axis?reset=1");
+  const badge = page.getByRole("button", { name: /WebMCP.*12 tools/ });
+  await expect(badge).toBeInViewport({ ratio: 1 });
+  await badge.click();
+  const tools = page.locator(".tool-popover");
+  await expect(tools).toContainText("Call get_device");
+  await tools.getByText("get_device", { exact: true }).click();
+  await expect(tools.locator("code")).toHaveCount(12);
+  await expect(tools.getByText("get_device", { exact: true })).toBeVisible();
+  for (const width of [390, 320, 768, 1024]) {
+    await page.setViewportSize({ width, height: 720 });
+    await expect(tools).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await page.keyboard.press("Escape");
+  await expect(badge).toHaveAttribute("aria-expanded", "false");
+  await expect(badge).toBeFocused();
 });

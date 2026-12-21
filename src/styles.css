@@ -108,7 +108,7 @@ button { color: inherit; }
 .preview-notice { margin: -4px 0 14px; padding: 10px 12px; border-radius: 7px; background: #fff8e8; border: 1px solid #f1deb0; color: #7e6327; font-size: 11px; line-height: 1.45; }
 
 /* Diagnostic workspace */
-.workspace-shell { width: 100vw; height: 100vh; min-width: 1120px; min-height: 680px; display: flex; flex-direction: column; overflow: hidden; background: #eef1ee; }
+.workspace-shell { width: 100vw; height: 100vh; min-height: 680px; display: flex; flex-direction: column; overflow: hidden; background: #eef1ee; }
 .workspace-header { height: 57px; flex: 0 0 57px; padding: 0 14px 0 17px; display: flex; align-items: center; gap: 18px; background: var(--graphite); color: white; border-bottom: 1px solid #343b38; }
 .workspace-brand { width: 240px; font-size: 14px; }
 .workspace-brand > span { width: 25px; height: 25px; background: #f0f2ef; color: #1b211e; border-radius: 6px; }
@@ -120,16 +120,17 @@ button { color: inherit; }
 .header-device span { font-size: 7px; letter-spacing: .13em; color: #7f8b85; font-weight: 750; }
 .header-device strong { color: #d8ddda; font-size: 10px; font-weight: 600; }
 .host-control { position: relative; }
-.host-badge { height: 31px; padding: 0 8px; border: 1px solid #3b4540; border-radius: 7px; background: #222925; color: #cbd2ce; display: flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 650; cursor: pointer; }
-.host-badge b { padding: 3px 5px; background: #303934; border-radius: 4px; font-size: 8px; color: #9faaa4; }
+.hero-proof .tool-popover { right: 0; }
+.host-badge { height: 34px; padding: 0 8px; border: 1px solid #3b4540; border-radius: 7px; background: #222925; color: #cbd2ce; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 650; cursor: pointer; }
+.host-badge b { padding: 3px 5px; background: #303934; border-radius: 4px; font-size: 10px; color: #edf3ef; }
 .host-pulse { width: 6px; height: 6px; border-radius: 50%; background: #d99d38; box-shadow: 0 0 0 3px rgba(217,157,56,.13); }
 .host-badge.native .host-pulse { background: #3cb980; box-shadow: 0 0 0 3px rgba(60,185,128,.13); }
-.tool-popover { position: absolute; right: 0; top: 39px; width: 380px; z-index: 30; padding: 13px; border: 1px solid #3d4642; border-radius: 9px; background: #1e2421; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
+.tool-popover { position: absolute; right: 0; top: 39px; width: min(420px, 100vw - 24px); max-height: calc(100dvh - 72px); overflow-y: auto; text-align: left; color: white; z-index: 30; padding: 13px; border: 1px solid #3d4642; border-radius: 9px; background: #1e2421; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
 .popover-title { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; }
 .popover-title button { border: 0; background: transparent; color: #aeb7b2; cursor: pointer; }
-.tool-popover p { margin: 8px 0 11px; color: #929c97; font-size: 9px; line-height: 1.45; }
+.tool-popover p { margin: 8px 0 11px; color: #b7c4bc; font-size: 12px; line-height: 1.45; }
 .tool-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-.tool-name-grid code { padding: 5px 6px; border-radius: 4px; background: #2b332f; color: #cad2ce; overflow: hidden; text-overflow: ellipsis; font-size: 8px; }
+.tool-name-grid code { padding: 5px 6px; border-radius: 4px; background: #2b332f; color: #dae6df; overflow-wrap: anywhere; font-size: 11px; }
 .reset-demo { height: 31px; padding: 0 9px; border: 1px solid #424b47; border-radius: 7px; display: flex; align-items: center; gap: 6px; background: transparent; color: #aeb7b2; font-size: 9px; font-weight: 650; cursor: pointer; }
 .reset-demo:hover { background: #29312d; color: white; }
 .preview-banner { height: 36px; flex: 0 0 36px; padding: 0 17px; display: flex; align-items: center; gap: 8px; background: #fff7df; border-bottom: 1px solid #ecdba8; color: #725c27; font-size: 10px; }
@@ -149,7 +150,7 @@ button { color: inherit; }
 .complaint-section blockquote { margin: 0; padding-left: 10px; border-left: 2px solid #d7ddd9; color: #37423d; font-size: 11px; line-height: 1.55; }
 .empty-panel { min-height: 70px; border: 1px dashed #dfe4e0; border-radius: 7px; display: grid; place-items: center; align-content: center; gap: 3px; color: #a1aaa5; text-align: center; }
 .empty-panel span { color: #75807a; font-size: 10px; font-weight: 650; }
-.empty-panel small { max-width: 180px; font-size: 8px; line-height: 1.4; }
+.empty-panel small { max-width: 190px; font-size: 10px; color: #65716a; line-height: 1.4; }
 .test-list, .observation-list { display: grid; gap: 6px; }
 .test-row { min-height: 45px; padding: 7px 8px; border: 1px solid #e5e9e6; border-radius: 7px; display: flex; align-items: center; gap: 8px; background: #fbfcfb; }
 .test-row.active { border-color: #ecd69b; background: #fffbef; }
@@ -267,11 +268,40 @@ button { color: inherit; }
   .workspace-grid { grid-template-columns: 255px minmax(480px, 1fr) 290px; }
   .workspace-brand { width: 210px; }
   .header-device { display: none; }
+  .workspace-header .host-control { margin-left: auto; }
+}
+
+@media (max-width: 1024px) {
+  .workspace-shell { height: auto; overflow: visible; }
+  .workspace-header { position: sticky; top: 0; z-index: 30; padding: 0 12px; gap: 10px; }
+  .workspace-brand { width: auto; }
+  .diagnostic-meta, .activity-source, .viewer-hint { display: none; }
+  .workspace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .center-panel { grid-area: 1 / 1 / 2 / -1; height: clamp(390px, 60vh, 620px); }
+  .workspace-panel { overflow: visible; }
+  .panel-heading { top: 57px; }
+  .observation-bar { flex: auto; flex-wrap: wrap; padding: 14px; }
+  .observation-prompt, .safety-note { position: static; flex: 1 1 75%; }
+}
+
+@media (max-width: 600px) {
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+  .workspace-brand { gap: 0; font-size: 12px; }
+  .reset-demo span, .activity-title { display: none; }
+  .workspace-header .tool-popover { position: fixed; top: 56px; right: 12px; }
+  .viewer-topline { flex-direction: column; gap: 6px; }
+}
+
+@media (max-width: 430px) {
+  .workspace-brand { font-size: 0; }
+  .tool-name-grid { grid-template-columns: minmax(0, 1fr); }
+  .host-badge { gap: 4px; font-size: 10px; padding: 0 6px; }
 }
 
 @media (max-width: 760px) {
   .landing-nav { padding: 0 18px; }
   .hero { padding-top: 65px; }
+  .hero-proof .tool-popover { left: 50%; transform: translateX(-50%); }
   .hero > p { font-size: 15px; }
   .hero-actions, .hero-proof { flex-direction: column; align-items: center; }
   .device-card { grid-template-columns: 1fr; }

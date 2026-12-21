@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   Activity,
@@ -31,22 +31,37 @@ function Logo() {
   return <Link to="/" className="workspace-brand"><span><Wrench size={14} /></span>RepairBench</Link>;
 }
 
-function HostBadge() {
+export function HostBadge() {
+  const trigger = useRef<HTMLButtonElement>(null);
   const host = useRepairBenchStore((state) => state.host);
   const [open, setOpen] = useState(false);
   const native = host.mode === "native";
+
+  function close() {
+    setOpen(false);
+    trigger.current?.focus();
+  }
+
   return (
-    <div className="host-control">
-      <button className={`host-badge ${native ? "native" : "preview"}`} onClick={() => setOpen((value) => !value)} aria-expanded={open}>
+    <div
+      className="host-control"
+      onKeyDown={(event) => { if (open && event.key === "Escape") close(); }}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
+    >
+      <button ref={trigger} className={`host-badge ${native ? "native" : "preview"}`} onClick={() => setOpen((value) => !value)} aria-expanded={open}>
         <span className="host-pulse" />
-        {native ? "WebMCP connected" : "WebMCP preview"}
-        <b>{host.registeredToolNames.length} tools</b>
+        {native ? "WebMCP available" : "WebMCP preview"}
+        <b>View {host.registeredToolNames.length} tools</b>
         <ChevronDown size={13} />
       </button>
       {open && (
-        <div className="tool-popover">
-          <div className="popover-title"><span>Registered semantic tools</span><button onClick={() => setOpen(false)} aria-label="Close"><X size={14} /></button></div>
-          {!native && <p>Your browser does not expose the native WebMCP API. The same contracts are active in the local preview adapter.</p>}
+        <div className="tool-popover" tabIndex={-1}>
+          <div className="popover-title"><span>WebMCP tools</span><button onClick={close} aria-label="Close tool list"><X size={14} /></button></div>
+          <p>{native
+            ? "This tab supports WebMCP. Open the Y-axis demo and use the agent that controls this tab."
+            : "Preview only. Ask a WebMCP-capable agent to open the Y-axis demo in its own browser."}</p>
+          <p>Try asking the agent, “Call get_device and highlight the Y-axis belt.” Check Agent activity for the tool call.</p>
+          <p>Select the drive pulley yourself to unlock two more tools.</p>
           <div className="tool-name-grid">{host.registeredToolNames.map((name) => <code key={name}>{name}</code>)}</div>
         </div>
       )}
@@ -63,7 +78,7 @@ function WorkspaceHeader() {
       <div className="diagnostic-meta"><span>{session.id}</span><i /><strong>{session.categoryLabel}</strong></div>
       <div className="header-device"><span>DEVICE</span><strong>{bedslingerDevice.name}</strong></div>
       <HostBadge />
-      {session.mode === "demo" && <button className="reset-demo" onClick={resetDemo}><RotateCcw size={14} /> Reset demo</button>}
+      {session.mode === "demo" && <button className="reset-demo" aria-label="Reset demo" onClick={resetDemo}><RotateCcw size={14} /><span>Reset demo</span></button>}
     </header>
   );
 }
@@ -85,7 +100,7 @@ function LeftPanel() {
       <section className="panel-section">
         <SectionTitle icon={<ListChecks size={14} />} count={session.tests.length}>Tests</SectionTitle>
         {session.tests.length === 0 ? (
-          <div className="empty-panel"><Circle size={16} /><span>No tests yet</span><small>The agent can create a grounded diagnostic test.</small></div>
+          <div className="empty-panel"><Circle size={16} /><span>No tests yet</span><small>Open the WebMCP menu above for help connecting an agent.</small></div>
         ) : (
           <div className="test-list">
             {session.tests.map((test) => {
@@ -198,7 +213,7 @@ function ActivityBar() {
   return (
     <div className="activity-bar">
       <div className="activity-title"><span className="agent-orb"><Bot size={14} /></span><span><strong>Agent activity</strong><small>Semantic actions appear here</small></span></div>
-      <div className="latest-activity">{latest ? <><span className="live-dot" /><p>{latest.message}</p><em>via WebMCP</em></> : <><Activity size={15} /><p>Waiting for the agent to inspect this diagnostic</p></>}</div>
+      <div className="latest-activity">{latest ? <><span className="live-dot" /><p>{latest.message}</p><em>via WebMCP</em></> : <><Activity size={15} /><p>Use a WebMCP agent to start. See the tools menu above.</p></>}</div>
       <div className="activity-source"><span>Human selection</span><i /> <span>Agent emphasis</span></div>
     </div>
   );

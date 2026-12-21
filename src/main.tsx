@@ -12,7 +12,7 @@ import {
   useSearch,
 } from "@tanstack/react-router";
 import { ArrowRight, Box, ChevronRight, LockKeyhole, Settings2, Sparkles, Wrench } from "lucide-react";
-import { DiagnosticWorkspace } from "./components/diagnostic/DiagnosticWorkspace";
+import { DiagnosticWorkspace, HostBadge } from "./components/diagnostic/DiagnosticWorkspace";
 import { destroyWebMcp, initializeWebMcp } from "./webmcp/adapter";
 import { useRepairBenchStore } from "./store/repairbench-store";
 import "./styles.css";
@@ -56,7 +56,7 @@ function LandingPage() {
       <section className="hero">
         <div className="eyebrow"><Sparkles size={14} /> A shared workbench for human and AI</div>
         <h1>Find the fault.<br /><span>See the reasoning.</span></h1>
-        <p>RepairBench turns physical troubleshooting into a live, visual workspace where AI reasons, you observe, and every diagnostic step stays grounded.</p>
+        <p>Explore the printer on your own, or open the demo in a WebMCP agent’s browser to run diagnostic tests together.</p>
         <div className="hero-actions">
           <Link to="/demo/y-axis" search={{ reset: "1" }} className="button button-primary">Open Y-axis demo <ArrowRight size={17} /></Link>
           <Link to="/diagnostic/new" className="button button-secondary">Diagnose a problem</Link>
@@ -64,7 +64,7 @@ function LandingPage() {
         <div className="hero-proof">
           <span><span className="proof-dot" /> No account required</span>
           <span>Runs locally in your browser</span>
-          <span>Structured human observations</span>
+          <HostBadge />
         </div>
       </section>
 
